@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apoio+ | Uma jornada leve</title>
+<style>
+:root{--bg:#f8f5ef;--ink:#263746;--muted:#687784;--orange:#e47d32;--orange2:#fff0e3;--green:#487a68;--green2:#e9f3ed;--line:#e8e2d9;--white:#fff;--shadow:0 12px 34px #28384812}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:auto;padding:24px 18px 70px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.logo{font-weight:900;font-size:1.35rem;letter-spacing:-.5px}.logo span{color:var(--orange)}.nav a{text-decoration:none;color:var(--muted);font-size:.9rem}
+.hero{background:linear-gradient(135deg,#fff 0%,#fff9f1 100%);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,5vw,48px);box-shadow:var(--shadow);position:relative;overflow:hidden}.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:1.4px;font-size:.75rem}
+h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.06;letter-spacing:-1.5px;margin:10px 0 12px}h2{font-size:1.45rem;letter-spacing:-.4px;margin:0 0 8px}p{margin:0 0 12px;color:var(--muted)}
+.progressrow{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--muted);margin:20px 0 8px}.progress{height:8px;background:#eee9e2;border-radius:20px;overflow:hidden}.progressbar{height:100%;width:0;background:var(--orange);border-radius:20px;transition:width .35s}
+.panel{margin-top:22px;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}
+.choice{border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px 12px;text-align:left;transition:.18s;min-height:100px;color:var(--ink)}
+.choice:hover,.choice:focus{transform:translateY(-3px);border-color:#e6a36f;box-shadow:0 8px 22px #e47d3215;outline:none}
+.choice .emoji{font-size:1.7rem;display:block;margin-bottom:7px}.choice strong{display:block}.choice small{color:var(--muted)}
+.story{padding:18px;border-radius:16px;background:var(--green2);margin:14px 0;color:var(--ink)}.story p{color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;background:var(--orange);color:#fff}.btn.secondary{background:#f0eee9;color:var(--ink)}.btn.green{background:var(--green)}.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hidden{display:none!important}.result{border-radius:16px;background:var(--orange2);padding:18px;margin-top:14px}.result p{color:var(--ink)}.tag{display:inline-block;border-radius:99px;background:#f2eee8;color:var(--muted);padding:5px 10px;font-size:.75rem;margin:4px 4px 0 0}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:26px 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}.resource{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px}.resource h3{margin:0 0 6px;font-size:1rem}.resource p{font-size:.9rem}.resource a{display:inline-block;margin-top:5px;color:var(--green);font-weight:800;text-decoration:none}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:var(--ink);resize:vertical}
+@media(max-width:560px){.wrap{padding:15px 13px 50px}.nav{margin-bottom:18px}.choice{min-height:86px;padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav"><div class="logo">Ajuda<span>+</span></div><a href="index.html">← Voltar ao início</a></nav>
+<header class="hero">
+<div class="eyebrow">Uma pausa, sem pressão</div>
+<h1>Não precisa ter tudo resolvido.<br>Vamos por partes.</h1>
+<p>Isso aqui não é teste e não tem resposta certa. É um pequeno caminho interativo pra você explorar o que está precisando agora — no seu ritmo.</p>
+<div class="progressrow"><span id="progressText">Jornada · 0 de 3 passos</span><span id="progressPct">0%</span></div><div class="progress"><div class="progressbar" id="bar"></div></div>
+</header>
+<section class="panel" id="step1">
+<span class="eyebrow">Etapa 1 · Check-in</span><h2>Como tá o clima aí dentro?</h2><p>Escolha o que mais se aproxima. Pode ser mais de uma coisa, mas vamos começar por uma.</p>
+<div class="grid">
+<button class="choice" data-mood="cansado"><span class="emoji">🥱</span><strong>Sem energia</strong><small>Até as coisas simples cansam</small></button>
+<button class="choice" data-mood="perdido"><span class="emoji">🧭</span><strong>Meio perdido</strong><small>Não sei pra onde ir</small></button>
+<button class="choice" data-mood="sozinho"><span class="emoji">🫥</span><strong>Me sinto só</strong><small>Mesmo perto de pessoas</small></button>
+<button class="choice" data-mood="ansioso"><span class="emoji">🌪️</span><strong>Muita coisa na cabeça</strong><small>Preocupação, pressão, pensamentos</small></button>
+<button class="choice" data-mood="triste"><span class="emoji">🌧️</span><strong>Pra baixo</strong><small>Hoje tá sendo difícil</small></button>
+<button class="choice" data-mood="explorar"><span class="emoji">🎲</span><strong>Só quero explorar</strong><small>Não sei explicar, só vim</small></button>
+</div>
+<div id="step1Result" class="result hidden"></div>
+</section>
+<section class="panel hidden" id="step2">
+<span class="eyebrow">Etapa 2 · Um pequeno próximo passo</span><h2>O que seria possível agora?</h2><p>Não precisa fazer nada grandioso. Escolha o tipo de ajuda que cabe no seu momento.</p>
+<div class="grid">
+<button class="choice" data-action="pausa"><span class="emoji">🫧</span><strong>Quero desacelerar</strong><small>Uma pausa de 1 minuto</small></button>
+<button class="choice" data-action="conversa"><span class="emoji">💬</span><strong>Queria conversar</strong><small>Encontrar palavras ou alguém</small></button>
+<button class="choice" data-action="pratico"><span class="emoji">👟</span><strong>Algo prático</strong><small>Uma ação pequena e possível</small></button>
+<button class="choice" data-action="recursos"><span class="emoji">🧩</span><strong>Quero ver opções</strong><small>Onde buscar apoio</small></button>
+</div><div id="step2Result" class="result hidden"></div>
+</section>
+<section class="panel hidden" id="step3">
+<span class="eyebrow">Etapa 3 · Você escolhe</span><h2>Leve o que fizer sentido. Deixe o resto.</h2><p>Você pode encerrar por aqui, tentar outra opção ou encontrar apoio fora daqui.</p>
+<div class="btnrow"><button class="btn secondary" onclick="restart()">↻ Recomeçar</button><button class="btn green" onclick="showResources()">🫶 Ver apoio real</button></div>
+</section>
+<section class="panel hidden" id="resources">
+<span class="eyebrow">Apoio fora da tela</span><h2>Você merece apoio de verdade também.</h2><p>Se estiver difícil, falar com alguém pode ajudar. Você não precisa esperar piorar para procurar cuidado.</p>
+<div class="cards">
+<div class="resource"><h3>💚 CVV — conversa e escuta</h3><p>Conversa gratuita e sigilosa, por telefone, 24 horas.</p><a href="https://cvv.org.br/" target="_blank" rel="noopener">Acessar CVV · 188 ↗</a></div>
+<div class="resource"><h3>🏥 UBS / CAPS</h3><p>Para cuidado de saúde, procure uma UBS. Se precisar, a equipe pode orientar e encaminhar para atendimento especializado.</p><a href="https://www.gov.br/saude/" target="_blank" rel="noopener">Portal do Ministério da Saúde ↗</a></div>
+<div class="resource"><h3>🗣️ Pode Falar</h3><p>Espaço de escuta e orientação para jovens. Confira como acessar e horários atuais.</p><a href="https://podefalar.org.br/" target="_blank" rel="noopener">Conhecer o Pode Falar ↗</a></div>
+<div class="resource"><h3>🚨 Se houver risco imediato</h3><p>Se você ou alguém estiver em perigo agora, procure um pronto atendimento ou ligue para o SAMU.</p><a href="tel:192">Ligar 192 ↗</a></div>
+</div>
+<div class="btnrow"><button class="btn secondary" onclick="restart()">↻ Fazer de novo</button></div>
+</section>
+<footer>Ajuda+ · Um passo pequeno já é um passo. Se não quiser continuar, tudo bem.</footer>
+</div>
+<script>
+const moodText={
+cansado:"Quando a energia acaba, até responder uma mensagem pode parecer uma tarefa. Você não precisa se cobrar para resolver tudo agora.",
+perdido:"Não ter um plano pronto não significa estar atrasado. Às vezes, clareza vem depois de experimentar coisas pequenas.",
+sozinho:"Sentir-se só não é falha sua. Você merece conexão e companhia, e pode começar por um contato simples.",
+ansioso:"Quando tudo parece urgente ao mesmo tempo, tentar resolver tudo de uma vez pesa ainda mais. Vamos escolher só uma coisa.",
+triste:"Você não precisa fingir que está bem. O que sente merece espaço, e buscar companhia pode tornar o momento menos pesado.",
+explorar:"Tudo bem não saber o que procura. Curiosidade já é um começo; explore sem obrigação de sair daqui com uma resposta."
+};
+const actions={
+pausa:"Vamos fazer uma pausa de 60 segundos: solte os ombros, apoie os pés, respire do jeito que for confortável e olhe ao redor procurando 3 coisas que você vê. Não precisa 'respirar certo' nem forçar nada.",
+conversa:"Você pode mandar algo simples: “Ei, não tô num dia muito bom. Você pode ficar comigo ou conversar um pouco? Não preciso de solução agora, só companhia.”",
+pratico:"Escolha uma ação de 2 minutos: beber um copo d’água, abrir a janela, tomar banho, organizar só um canto, ou caminhar um pouquinho. Escolha uma — ou nenhuma, se hoje não der.",
+recursos:"Você não precisa estar no limite para pedir ajuda. Há pessoas e serviços que podem escutar e orientar. Os contatos estão logo abaixo."
+};
+let selectedMood=null, steps=0;
+function updateProgress(n){steps=n;document.getElementById('progressText').textContent=`Jornada · ${n} de 3 passos`;document.getElementById('progressPct').textContent=`${Math.round(n/3*100)}%`;document.getElementById('bar').style.width=`${n/3*100}%`}
+document.querySelectorAll('[data-mood]').forEach(btn=>btn.addEventListener('click',()=>{
+selectedMood=btn.dataset.mood;const r=document.getElementById('step1Result');r.classList.remove('hidden');r.innerHTML=`<strong>Sem julgamento, combinado?</strong><p>${moodText[selectedMood]}</p><div class="btnrow"><button class="btn" onclick="nextStep()">Continuar →</button><button class="btn secondary" onclick="document.getElementById('step1Result').classList.add('hidden')">Escolher outra</button></div>`;updateProgress(1);
+}));
+function nextStep(){document.getElementById('step2').classList.remove('hidden');document.getElementById('step2').scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',()=>{const res=document.getElementById('step2Result');res.classList.remove('hidden');res.innerHTML=`<strong>Uma ideia — sem obrigação de seguir.</strong><p>${actions[btn.dataset.action]}</p><div class="btnrow"><button class="btn" onclick="finishStep()">Próximo →</button><button class="btn secondary" onclick="document.getElementById('step2Result').classList.add('hidden')">Outra opção</button></div>`;updateProgress(2)}));
+function finishStep(){document.getElementById('step3').classList.remove('hidden');updateProgress(3);document.getElementById('step3').scrollIntoView({behavior:'smooth',block:'start'})}
+function showResources(){document.getElementById('resources').classList.remove('hidden');document.getElementById('resources').scrollIntoView({behavior:'smooth',block:'start'})}
+function restart(){selectedMood=null;steps=0;document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));document.getElementById('step1').classList.remove('hidden');document.getElementById('step1Result').classList.add('hidden');document.getElementById('step2Result').classList.add('hidden');updateProgress(0);window.scrollTo({top:0,behavior:'smooth'})}
+</script>
+</body>
+</html>
